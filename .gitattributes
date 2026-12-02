@@ -1,0 +1,6 @@
+backend/uploads/Events/hr-conclave/film-1.mp4 filter=lfs diff=lfs merge=lfs -text
+backend/uploads/Events/hr-conclave/film-2-web.mp4 filter=lfs diff=lfs merge=lfs -text
+backend/uploads/Events/hr-conclave/film-2.mp4 filter=lfs diff=lfs merge=lfs -text
+backend/uploads/Events/smart-india-hackathon-2025/sih-2025.mp4 filter=lfs diff=lfs merge=lfs -text
+backend/uploads/platforms/ai-anchor.mp4 filter=lfs diff=lfs merge=lfs -text
+backend/uploads/ncet-brand-film-19042026-6fa9b9e67ed24b08.mp4 filter=lfs diff=lfs merge=lfs -text

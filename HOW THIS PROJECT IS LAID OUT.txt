@@ -1,0 +1,42 @@
+HOW THIS PROJECT IS LAID OUT
+=============================
+
+Three folders at the top, so anyone opening this can see at a glance what
+is going on:
+
+  Code/      the whole application — Code/Backend and Code/Frontend are the
+             real backend/ and frontend/ folders (Windows folder junctions:
+             they open and browse exactly like folders, and are not copies).
+
+  Videos/    every video the presentation uses, one folder per slide, in the
+             order the deck presents them (01 Executive Summary, 02 Located
+             in Bengaluru, and so on). A slide with named categories inside
+             it (a "Netflix" tab, say) gets one subfolder per category.
+
+  Photos/    the same, for every photograph.
+
+IMPORTANT — these are not copies, and they are not the real files
+-------------------------------------------------------------------
+Every file inside Videos/ and Photos/ is a Windows hard link: a second name
+for the exact same bytes that live in backend/uploads/, which is the ONLY
+place the presentation itself reads from. Nothing here takes extra disk
+space, and nothing here can ever go stale in a way that breaks the deck —
+but the reverse is also true: renaming, moving or deleting something in
+Videos/ or Photos/ does NOT add it to, or remove it from, the presentation.
+To change what the deck shows, see CLAUDE.md — that is still done through
+the admin panel or the tools/ scripts, never by editing these two folders.
+
+Only what the deck actually uses is linked here. backend/uploads/ itself
+holds a lot more — mostly leftover photographs from an earlier, related
+deck that this one no longer shows — and none of that clutter appears in
+Videos/ or Photos/.
+
+Keeping this up to date
+------------------------
+Whenever new content is published, run this from the project folder:
+
+    node tools/build-media-library.cjs
+
+It rebuilds Videos/, Photos/ and Code/ from what is stored right now. It
+never touches backend/uploads/ or backend/data/db.json, so re-running it
+is always safe.

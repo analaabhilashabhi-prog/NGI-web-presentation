@@ -1,0 +1,44 @@
+NGI PRESENTATION - HOW TO START
+===============================
+
+Nothing to install. Works without internet.
+
+ON A MAC
+1. Extract the zip, open the folder, double-click  "START PRESENTATION.command"
+   (First time only: if the Mac says it cannot be opened, right-click the file,
+    choose Open, then click Open again. After that it is a normal double-click.)
+2. Chrome opens by itself. Click "Sign in". Keep the Terminal window open.
+   Works on both Apple-chip and Intel Macs. Nothing to install.
+
+Everything below is the same on both.
+
+DESKTOP ICON
+The first time you start it, an "NGI Presentation" icon is put on your
+Desktop by itself. After that, just double-click that icon. It opens in your
+normal browser. (If you move the folder, start it once from the new place
+and the icon updates.)
+
+ON WINDOWS
+1. Double-click  "START PRESENTATION.bat"
+   (If Windows shows "Windows protected your PC", click "More info" -> "Run anyway".
+    If it asks to allow access through the firewall, click "Allow".)
+
+2. The browser opens by itself. Click "Sign in".
+
+3. Keep the black window open while presenting.
+   Close it when you are done.
+
+If the browser does not open, type this in Chrome or Edge:
+   http://127.0.0.1:4174
+
+Presenter login:  ngi@present.com  /  ngi@123
+Admin login:      ngi@admin.com      /  ngi@123
+
+When it opens, a blue "Preparing the presentation" screen loads all the
+videos first (a few seconds). After that every video plays instantly.
+
+Admin and presenter can be open at the same time in two tabs.
+Each tab signs in on its own. Anything the admin hides or shows
+appears in the presenter tab straight away.
+
+Note: the Video Gallery tab plays YouTube videos, so that one tab needs internet.

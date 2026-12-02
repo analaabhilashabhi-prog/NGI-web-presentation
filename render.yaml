@@ -1,0 +1,43 @@
+# Render blueprint. Commit this at the repo root and Render picks it up.
+#
+# The app has zero runtime dependencies and serves both the API and the
+# frontend from one Node process, so there is nothing to build — the whole
+# deployment is "check out the repo and run the server".
+services:
+  - type: web
+    name: ngi-webpresentation
+    runtime: node
+    plan: free
+    # Closest free region to India, where this deck is presented and reviewed.
+    # Oregon is Render's default and works; it is simply further from the room.
+    region: singapore
+    # Nothing to install — package.json at the repo root has no dependencies.
+    # It has to exist all the same: without one Render cannot identify this as
+    # a Node service and the build fails before the app is ever started.
+    buildCommand: npm install
+    startCommand: npm start
+    # Render polls this to decide the instance is up. Answering it is also what
+    # a keep-alive pinger hits to stop the free plan idling — see DEPLOY.md.
+    healthCheckPath: /api/health
+    envVars:
+      # The default is 127.0.0.1, which inside a container accepts no traffic
+      # at all: the deploy goes green and every request times out. This is the
+      # single most important line in the file.
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "20"
+      # Render terminates TLS in front of the app, so the session cookie can be
+      # marked Secure. Left off locally, where the deck is served over http.
+      - key: COOKIE_SECURE
+        value: "1"
+      # Render prompts for these at the first deploy rather than reading a value
+      # from this file — that is what `sync: false` means, and it is why they are
+      # not written here. Deploy WITHOUT setting them and the app falls back to
+      # the defaults in config/env.js, ngi@123 and ngi@123, which are
+      # printed in CLAUDE.md and README in a public repository: anybody who can
+      # read the repo could then sign in to the live deck as admin and edit it.
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PRESENTER_PASSWORD
+        sync: false
